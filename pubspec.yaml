@@ -1,0 +1,54 @@
+name: quickkhata
+description: QuickKhata - Sales Manager for Small Food Businesses
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management & Storage
+  get: ^4.6.6
+  get_storage: ^2.1.1
+
+  # Database
+  isar: ^3.0.5
+  isar_flutter_libs: ^3.0.5
+  path_provider: ^2.1.2
+
+  # Responsive UI
+  flutter_screenutil: ^5.9.0
+
+  # UI & Design
+  google_fonts: ^6.1.0
+  fl_chart: ^0.68.0
+  intl: ^0.19.0
+  lottie: ^3.1.0
+
+  # Export
+  pdf: ^3.10.8
+  printing: ^5.12.0
+  excel: ^4.0.2
+  share_plus: ^9.0.0
+  path: ^1.9.0
+
+  # Icons & UI
+  cupertino_icons: ^1.0.6
+  flutter_animate: ^4.5.0
+  shimmer: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  isar_generator: ^3.1.0+1
+  build_runner: ^2.4.8
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+  
