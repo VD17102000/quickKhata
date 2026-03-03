@@ -29,8 +29,8 @@ class SetupController extends GetxController {
     super.onClose();
   }
 
-  Future<void> loadRestaurant() async {
-    restaurant.value = await DatabaseService.instance.getRestaurant();
+  void loadRestaurant() {
+    restaurant.value = DatabaseService.instance.getRestaurant();
     if (restaurant.value != null) {
       nameController.text = restaurant.value!.name;
       ownerController.text = restaurant.value!.ownerName ?? '';
@@ -42,10 +42,15 @@ class SetupController extends GetxController {
     if (!formKey.currentState!.validate()) return;
     isLoading.value = true;
     try {
-      final rest = restaurant.value ?? Restaurant(name: nameController.text.trim());
+      final rest =
+          restaurant.value ?? Restaurant(name: nameController.text.trim());
       rest.name = nameController.text.trim();
-      rest.ownerName = ownerController.text.trim().isEmpty ? null : ownerController.text.trim();
-      rest.phone = phoneController.text.trim().isEmpty ? null : phoneController.text.trim();
+      rest.ownerName = ownerController.text.trim().isEmpty
+          ? null
+          : ownerController.text.trim();
+      rest.phone = phoneController.text.trim().isEmpty
+          ? null
+          : phoneController.text.trim();
 
       await DatabaseService.instance.saveRestaurant(rest);
       _box.write('setup_done', true);
@@ -61,5 +66,6 @@ class SetupController extends GetxController {
   }
 
   static bool get isSetupDone => GetStorage().read('setup_done') ?? false;
-  static String get restaurantName => GetStorage().read('restaurant_name') ?? 'QuickKhata';
+  static String get restaurantName =>
+      GetStorage().read('restaurant_name') ?? 'QuickKhata';
 }

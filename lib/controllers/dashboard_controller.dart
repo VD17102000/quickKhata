@@ -6,7 +6,8 @@ class DashboardController extends GetxController {
   final todaySales = <Sale>[].obs;
   final isLoading = true.obs;
 
-  double get todayTotal => todaySales.fold(0.0, (sum, s) => sum + s.totalAmount);
+  double get todayTotal =>
+      todaySales.fold(0.0, (sum, s) => sum + s.totalAmount);
   int get todayOrders => todaySales.length;
   double get cashSales => todaySales
       .where((s) => s.paymentMethod == 'cash')
@@ -21,30 +22,29 @@ class DashboardController extends GetxController {
     loadTodaySales();
   }
 
-  Future<void> loadTodaySales() async {
+  void loadTodaySales() {
     isLoading.value = true;
     try {
-      todaySales.value = await DatabaseService.instance.getTodaySales();
+      todaySales.value = DatabaseService.instance.getTodaySales();
     } finally {
       isLoading.value = false;
     }
   }
 
-  Future<void> deleteSale(int id) async {
+  Future<void> deleteSale(String id) async {
     await DatabaseService.instance.deleteSale(id);
-    await loadTodaySales();
+    loadTodaySales();
     Get.snackbar('Deleted', 'Sale removed successfully');
   }
 
-  // Last 7 days for chart
-  Future<Map<String, double>> getWeeklyData() async {
+  Map<String, double> getWeeklyData() {
     final Map<String, double> data = {};
     final now = DateTime.now();
     for (int i = 6; i >= 0; i--) {
       final date = now.subtract(Duration(days: i));
       final start = DateTime(date.year, date.month, date.day);
       final end = DateTime(date.year, date.month, date.day, 23, 59, 59);
-      final sales = await DatabaseService.instance.getSalesByDateRange(start, end);
+      final sales = DatabaseService.instance.getSalesByDateRange(start, end);
       final label = _dayLabel(date);
       data[label] = sales.fold(0.0, (sum, s) => sum + s.totalAmount);
     }

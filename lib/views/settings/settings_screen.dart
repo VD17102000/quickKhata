@@ -17,13 +17,20 @@ class SettingsScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        leading: IconButton(onPressed: Get.back, icon: Icon(Icons.arrow_back_ios_new_rounded, size: 18.sp)),
-        title: Text('Settings', style: GoogleFonts.poppins(fontSize: 18.sp, fontWeight: FontWeight.w700)),
+        leading: IconButton(
+            onPressed: Get.back,
+            icon: Icon(Icons.arrow_back_ios_new_rounded, size: 18.sp)),
+        title: Text('Settings',
+            style: GoogleFonts.poppins(
+                fontSize: 18.sp, fontWeight: FontWeight.w700)),
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(16.w),
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width > 700 ? 600 : double.infinity),
+          constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width > 700
+                  ? 600
+                  : double.infinity),
           child: Column(
             children: [
               _RestaurantSection(),
@@ -47,7 +54,9 @@ class _RestaurantSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10)],
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10)
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,11 +65,18 @@ class _RestaurantSection extends StatelessWidget {
             children: [
               Container(
                 padding: EdgeInsets.all(8.w),
-                decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.1), borderRadius: BorderRadius.circular(10.r)),
-                child: Icon(Icons.store_rounded, color: AppColors.primary, size: 20.sp),
+                decoration: BoxDecoration(
+                    color: AppColors.primary.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(10.r)),
+                child: Icon(Icons.store_rounded,
+                    color: AppColors.primary, size: 20.sp),
               ),
               SizedBox(width: 10.w),
-              Text('Restaurant Info', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+              Text('Restaurant Info',
+                  style: GoogleFonts.poppins(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary)),
             ],
           ),
           SizedBox(height: 20.h),
@@ -72,7 +88,8 @@ class _RestaurantSection extends StatelessWidget {
                   label: 'Restaurant Name',
                   controller: ctrl.nameController,
                   prefixIcon: Icons.store_rounded,
-                  validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null,
+                  validator: (v) =>
+                      v == null || v.trim().isEmpty ? 'Required' : null,
                 ),
                 SizedBox(height: 14.h),
                 AppTextField(
@@ -91,12 +108,12 @@ class _RestaurantSection extends StatelessWidget {
                 ),
                 SizedBox(height: 20.h),
                 Obx(() => AppButton(
-                  text: 'Update Info',
-                  icon: Icons.save_rounded,
-                  onTap: ctrl.saveRestaurant,
-                  isLoading: ctrl.isLoading.value,
-                  width: double.infinity,
-                )),
+                      text: 'Update Info',
+                      icon: Icons.save_rounded,
+                      onTap: ctrl.saveRestaurant,
+                      isLoading: ctrl.isLoading.value,
+                      width: double.infinity,
+                    )),
               ],
             ),
           ),
@@ -115,7 +132,9 @@ class _MenuItemsSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10)],
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10)
+        ],
       ),
       child: Column(
         children: [
@@ -126,11 +145,16 @@ class _MenuItemsSection extends StatelessWidget {
                 children: [
                   Container(
                     padding: EdgeInsets.all(8.w),
-                    decoration: BoxDecoration(color: AppColors.accent.withOpacity(0.1), borderRadius: BorderRadius.circular(10.r)),
-                    child: Icon(Icons.menu_book_rounded, color: AppColors.accent, size: 20.sp),
+                    decoration: BoxDecoration(
+                        color: AppColors.accent.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(10.r)),
+                    child: Icon(Icons.menu_book_rounded,
+                        color: AppColors.accent, size: 20.sp),
                   ),
                   SizedBox(width: 10.w),
-                  Text('Menu Items', style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w600)),
+                  Text('Menu Items',
+                      style: GoogleFonts.poppins(
+                          fontSize: 16.sp, fontWeight: FontWeight.w600)),
                 ],
               ),
               GestureDetector(
@@ -139,13 +163,20 @@ class _MenuItemsSection extends StatelessWidget {
                   _showAddEditDialog(context, ctrl);
                 },
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                  decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(8.r)),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(8.r)),
                   child: Row(
                     children: [
                       Icon(Icons.add_rounded, color: Colors.white, size: 16.sp),
                       SizedBox(width: 4.w),
-                      Text('Add', style: GoogleFonts.poppins(fontSize: 13.sp, color: Colors.white, fontWeight: FontWeight.w600)),
+                      Text('Add',
+                          style: GoogleFonts.poppins(
+                              fontSize: 13.sp,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600)),
                     ],
                   ),
                 ),
@@ -154,7 +185,9 @@ class _MenuItemsSection extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Obx(() {
-            if (ctrl.isLoading.value) return const Center(child: CircularProgressIndicator());
+            if (ctrl.isLoading.value) {
+              return const Center(child: CircularProgressIndicator());
+            }
             if (ctrl.menuItems.isEmpty) {
               return EmptyState(
                 icon: Icons.fastfood_rounded,
@@ -166,7 +199,8 @@ class _MenuItemsSection extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: ctrl.menuItems.length,
-              separatorBuilder: (_, __) => Divider(height: 1, color: Colors.grey.shade100),
+              separatorBuilder: (_, __) =>
+                  Divider(height: 1, color: Colors.grey.shade100),
               itemBuilder: (ctx, i) {
                 final item = ctrl.menuItems[i];
                 return _MenuItemRow(
@@ -186,7 +220,12 @@ class _MenuItemsSection extends StatelessWidget {
     );
   }
 
-  void _showAddEditDialog(BuildContext context, MenuItemController ctrl, {int? existingId}) {
+  // ✅ Fixed: String? instead of int?
+  void _showAddEditDialog(
+    BuildContext context,
+    MenuItemController ctrl, {
+    String? existingId,
+  }) {
     Get.dialog(Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
       child: Padding(
@@ -198,14 +237,16 @@ class _MenuItemsSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(existingId != null ? 'Edit Item' : 'Add Item',
-                  style: GoogleFonts.poppins(fontSize: 18.sp, fontWeight: FontWeight.w700)),
+                  style: GoogleFonts.poppins(
+                      fontSize: 18.sp, fontWeight: FontWeight.w700)),
               SizedBox(height: 20.h),
               AppTextField(
                 label: 'Item Name',
                 hint: 'e.g. Dhokla',
                 controller: ctrl.nameController,
                 prefixIcon: Icons.fastfood_rounded,
-                validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null,
+                validator: (v) =>
+                    v == null || v.trim().isEmpty ? 'Required' : null,
               ),
               SizedBox(height: 14.h),
               AppTextField(
@@ -231,9 +272,20 @@ class _MenuItemsSection extends StatelessWidget {
               SizedBox(height: 20.h),
               Row(
                 children: [
-                  Expanded(child: AppButton(text: 'Cancel', onTap: Get.back, isOutlined: true)),
+                  Expanded(
+                    child: AppButton(
+                      text: 'Cancel',
+                      onTap: Get.back,
+                      isOutlined: true,
+                    ),
+                  ),
                   SizedBox(width: 10.w),
-                  Expanded(child: AppButton(text: existingId != null ? 'Update' : 'Add', onTap: () => ctrl.saveMenuItem(existingId: existingId))),
+                  Expanded(
+                    child: AppButton(
+                      text: existingId != null ? 'Update' : 'Add',
+                      onTap: () => ctrl.saveMenuItem(existingId: existingId),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -248,7 +300,11 @@ class _MenuItemRow extends StatelessWidget {
   final MenuItem item;
   final VoidCallback onEdit, onToggle, onDelete;
 
-  const _MenuItemRow({required this.item, required this.onEdit, required this.onToggle, required this.onDelete});
+  const _MenuItemRow(
+      {required this.item,
+      required this.onEdit,
+      required this.onToggle,
+      required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -260,26 +316,46 @@ class _MenuItemRow extends StatelessWidget {
             width: 42.w,
             height: 42.w,
             decoration: BoxDecoration(
-              color: item.isActive ? AppColors.primary.withOpacity(0.1) : Colors.grey.shade100,
+              color: item.isActive
+                  ? AppColors.primary.withOpacity(0.1)
+                  : Colors.grey.shade100,
               borderRadius: BorderRadius.circular(10.r),
             ),
-            child: Center(child: Icon(Icons.fastfood_rounded, size: 18.sp, color: item.isActive ? AppColors.primary : Colors.grey)),
+            child: Center(
+                child: Icon(Icons.fastfood_rounded,
+                    size: 18.sp,
+                    color: item.isActive ? AppColors.primary : Colors.grey)),
           ),
           SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.name, style: GoogleFonts.poppins(fontSize: 14.sp, fontWeight: FontWeight.w600, color: item.isActive ? AppColors.textPrimary : Colors.grey)),
+                Text(item.name,
+                    style: GoogleFonts.poppins(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                        color: item.isActive
+                            ? AppColors.textPrimary
+                            : Colors.grey)),
                 Row(
                   children: [
-                    Text('₹${item.price.toStringAsFixed(0)}', style: GoogleFonts.poppins(fontSize: 13.sp, color: AppColors.primary, fontWeight: FontWeight.w700)),
+                    Text('₹${item.price.toStringAsFixed(0)}',
+                        style: GoogleFonts.poppins(
+                            fontSize: 13.sp,
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w700)),
                     if (item.category != null) ...[
                       SizedBox(width: 6.w),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 1.h),
-                        decoration: BoxDecoration(color: AppColors.secondary.withOpacity(0.08), borderRadius: BorderRadius.circular(4.r)),
-                        child: Text(item.category!, style: GoogleFonts.poppins(fontSize: 10.sp, color: AppColors.secondary)),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 6.w, vertical: 1.h),
+                        decoration: BoxDecoration(
+                            color: AppColors.secondary.withOpacity(0.08),
+                            borderRadius: BorderRadius.circular(4.r)),
+                        child: Text(item.category!,
+                            style: GoogleFonts.poppins(
+                                fontSize: 10.sp, color: AppColors.secondary)),
                       ),
                     ],
                   ],
@@ -292,8 +368,14 @@ class _MenuItemRow extends StatelessWidget {
             onChanged: (_) => onToggle(),
             activeColor: AppColors.success,
           ),
-          IconButton(icon: Icon(Icons.edit_rounded, size: 18.sp, color: AppColors.secondary), onPressed: onEdit),
-          IconButton(icon: Icon(Icons.delete_outline_rounded, size: 18.sp, color: AppColors.error), onPressed: onDelete),
+          IconButton(
+              icon: Icon(Icons.edit_rounded,
+                  size: 18.sp, color: AppColors.secondary),
+              onPressed: onEdit),
+          IconButton(
+              icon: Icon(Icons.delete_outline_rounded,
+                  size: 18.sp, color: AppColors.error),
+              onPressed: onDelete),
         ],
       ),
     );

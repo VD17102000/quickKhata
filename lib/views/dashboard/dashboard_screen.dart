@@ -31,7 +31,8 @@ class DashboardScreen extends StatelessWidget {
         icon: const Icon(Icons.add_rounded, color: Colors.white),
         label: Text(
           'New Sale',
-          style: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w600),
+          style: GoogleFonts.poppins(
+              color: Colors.white, fontWeight: FontWeight.w600),
         ),
         elevation: 4,
       ),
@@ -46,7 +47,7 @@ class _MobileLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
-      onRefresh: ctrl.loadTodaySales,
+      onRefresh: () async => ctrl.loadTodaySales(),
       color: AppColors.primary,
       child: CustomScrollView(
         slivers: [
@@ -73,7 +74,10 @@ class _MobileLayout extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 100.h),
             sliver: Obx(() {
               if (ctrl.isLoading.value) {
-                return SliverToBoxAdapter(child: Center(child: CircularProgressIndicator(color: AppColors.primary)));
+                return SliverToBoxAdapter(
+                    child: Center(
+                        child: CircularProgressIndicator(
+                            color: AppColors.primary)));
               }
               if (ctrl.todaySales.isEmpty) {
                 return SliverToBoxAdapter(
@@ -88,7 +92,12 @@ class _MobileLayout extends StatelessWidget {
               }
               return SliverList(
                 delegate: SliverChildBuilderDelegate(
-                  (ctx, i) => _SaleCard(sale: ctrl.todaySales[i], onDelete: () => ctrl.deleteSale(ctrl.todaySales[i].id)).animate().fadeIn(delay: (i * 50).ms),
+                  (ctx, i) => _SaleCard(
+                          sale: ctrl.todaySales[i],
+                          onDelete: () =>
+                              ctrl.deleteSale(ctrl.todaySales[i].id))
+                      .animate()
+                      .fadeIn(delay: (i * 50).ms),
                   childCount: ctrl.todaySales.length,
                 ),
               );
@@ -119,27 +128,52 @@ class _DesktopLayout extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Row(
                   children: [
-                    Icon(Icons.restaurant_menu_rounded, color: Colors.white, size: 28.sp),
+                    Icon(Icons.restaurant_menu_rounded,
+                        color: Colors.white, size: 28.sp),
                     SizedBox(width: 10.w),
                     RichText(
                       text: TextSpan(children: [
-                        TextSpan(text: 'Quick', style: GoogleFonts.poppins(color: AppColors.primary, fontSize: 20.sp, fontWeight: FontWeight.w800)),
-                        TextSpan(text: 'Khata', style: GoogleFonts.poppins(color: Colors.white, fontSize: 20.sp, fontWeight: FontWeight.w800)),
+                        TextSpan(
+                            text: 'Quick',
+                            style: GoogleFonts.poppins(
+                                color: AppColors.primary,
+                                fontSize: 20.sp,
+                                fontWeight: FontWeight.w800)),
+                        TextSpan(
+                            text: 'Khata',
+                            style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontSize: 20.sp,
+                                fontWeight: FontWeight.w800)),
                       ]),
                     ),
                   ],
                 ),
               ),
               SizedBox(height: 32.h),
-              _NavItem(icon: Icons.dashboard_rounded, label: 'Dashboard', selected: true, onTap: () {}),
-              _NavItem(icon: Icons.add_circle_rounded, label: 'New Sale', onTap: () => Get.toNamed(AppRoutes.newSale)),
-              _NavItem(icon: Icons.bar_chart_rounded, label: 'Reports', onTap: () => Get.toNamed(AppRoutes.reports)),
-              _NavItem(icon: Icons.settings_rounded, label: 'Settings', onTap: () => Get.toNamed(AppRoutes.settings)),
+              _NavItem(
+                  icon: Icons.dashboard_rounded,
+                  label: 'Dashboard',
+                  selected: true,
+                  onTap: () {}),
+              _NavItem(
+                  icon: Icons.add_circle_rounded,
+                  label: 'New Sale',
+                  onTap: () => Get.toNamed(AppRoutes.newSale)),
+              _NavItem(
+                  icon: Icons.bar_chart_rounded,
+                  label: 'Reports',
+                  onTap: () => Get.toNamed(AppRoutes.reports)),
+              _NavItem(
+                  icon: Icons.settings_rounded,
+                  label: 'Settings',
+                  onTap: () => Get.toNamed(AppRoutes.settings)),
               const Spacer(),
               Padding(
                 padding: EdgeInsets.all(20.w),
                 child: Text(SetupController.restaurantName,
-                    style: GoogleFonts.poppins(color: Colors.white54, fontSize: 12.sp)),
+                    style: GoogleFonts.poppins(
+                        color: Colors.white54, fontSize: 12.sp)),
               ),
             ],
           ),
@@ -147,12 +181,13 @@ class _DesktopLayout extends StatelessWidget {
         // Content
         Expanded(
           child: RefreshIndicator(
-            onRefresh: ctrl.loadTodaySales,
+            onRefresh: () async => ctrl.loadTodaySales(),
             child: CustomScrollView(
               slivers: [
                 SliverPadding(
                   padding: EdgeInsets.all(24.w),
-                  sliver: SliverToBoxAdapter(child: _StatsGrid(ctrl: ctrl, crossAxisCount: 4)),
+                  sliver: SliverToBoxAdapter(
+                      child: _StatsGrid(ctrl: ctrl, crossAxisCount: 4)),
                 ),
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 16.h),
@@ -160,18 +195,27 @@ class _DesktopLayout extends StatelessWidget {
                 ),
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 4.h),
-                  sliver: SliverToBoxAdapter(child: SectionHeader(title: "Today's Sales")),
+                  sliver: SliverToBoxAdapter(
+                      child: SectionHeader(title: "Today's Sales")),
                 ),
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(24.w, 12.h, 24.w, 24.h),
                   sliver: Obx(() => ctrl.todaySales.isEmpty
-                      ? SliverToBoxAdapter(child: EmptyState(icon: Icons.receipt_long_rounded, title: 'No Sales Today', subtitle: 'Start recording'))
+                      ? SliverToBoxAdapter(
+                          child: EmptyState(
+                              icon: Icons.receipt_long_rounded,
+                              title: 'No Sales Today',
+                              subtitle: 'Start recording'))
                       : SliverGrid(
                           delegate: SliverChildBuilderDelegate(
-                            (ctx, i) => _SaleCard(sale: ctrl.todaySales[i], onDelete: () => ctrl.deleteSale(ctrl.todaySales[i].id)),
+                            (ctx, i) => _SaleCard(
+                                sale: ctrl.todaySales[i],
+                                onDelete: () =>
+                                    ctrl.deleteSale(ctrl.todaySales[i].id)),
                             childCount: ctrl.todaySales.length,
                           ),
-                          gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                          gridDelegate:
+                              SliverGridDelegateWithMaxCrossAxisExtent(
                             maxCrossAxisExtent: 320.w,
                             crossAxisSpacing: 12.w,
                             mainAxisSpacing: 12.h,
@@ -194,7 +238,11 @@ class _NavItem extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const _NavItem({required this.icon, required this.label, this.selected = false, required this.onTap});
+  const _NavItem(
+      {required this.icon,
+      required this.label,
+      this.selected = false,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -204,18 +252,23 @@ class _NavItem extends StatelessWidget {
         margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 3.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
         decoration: BoxDecoration(
-          color: selected ? AppColors.primary.withOpacity(0.15) : Colors.transparent,
+          color: selected
+              ? AppColors.primary.withOpacity(0.15)
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(10.r),
         ),
         child: Row(
           children: [
-            Icon(icon, color: selected ? AppColors.primary : Colors.white60, size: 20.sp),
+            Icon(icon,
+                color: selected ? AppColors.primary : Colors.white60,
+                size: 20.sp),
             SizedBox(width: 12.w),
-            Text(label, style: GoogleFonts.poppins(
-              color: selected ? Colors.white : Colors.white70,
-              fontSize: 14.sp,
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-            )),
+            Text(label,
+                style: GoogleFonts.poppins(
+                  color: selected ? Colors.white : Colors.white70,
+                  fontSize: 14.sp,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                )),
           ],
         ),
       ),
@@ -227,7 +280,11 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    final greeting = now.hour < 12 ? '☀️ Good Morning' : now.hour < 17 ? '🌤 Good Afternoon' : '🌙 Good Evening';
+    final greeting = now.hour < 12
+        ? '☀️ Good Morning'
+        : now.hour < 17
+            ? '🌤 Good Afternoon'
+            : '🌙 Good Evening';
     return Padding(
       padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
       child: Row(
@@ -236,9 +293,14 @@ class _Header extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(greeting, style: GoogleFonts.poppins(fontSize: 13.sp, color: AppColors.textSecondary)),
+              Text(greeting,
+                  style: GoogleFonts.poppins(
+                      fontSize: 13.sp, color: AppColors.textSecondary)),
               Text(SetupController.restaurantName,
-                  style: GoogleFonts.poppins(fontSize: 20.sp, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+                  style: GoogleFonts.poppins(
+                      fontSize: 20.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary)),
             ],
           ),
           Row(
@@ -271,43 +333,43 @@ class _StatsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final fmt = NumberFormat('#,##0.00');
     return Obx(() => GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: crossAxisCount,
-      mainAxisSpacing: 12.h,
-      crossAxisSpacing: 12.w,
-      childAspectRatio: crossAxisCount == 4 ? 1.5 : 1.3,
-      children: [
-        StatCard(
-          label: 'Total Sales',
-          value: '₹${fmt.format(ctrl.todayTotal)}',
-          icon: Icons.currency_rupee_rounded,
-          gradient: AppColors.cardGradient1,
-          subtitle: 'Today',
-        ),
-        StatCard(
-          label: 'Orders',
-          value: '${ctrl.todayOrders}',
-          icon: Icons.receipt_rounded,
-          gradient: AppColors.cardGradient2,
-          subtitle: 'Total orders today',
-        ),
-        StatCard(
-          label: 'Cash',
-          value: '₹${fmt.format(ctrl.cashSales)}',
-          icon: Icons.payments_rounded,
-          gradient: AppColors.cardGradient3,
-          subtitle: 'Cash collection',
-        ),
-        StatCard(
-          label: 'Online',
-          value: '₹${fmt.format(ctrl.onlineSales)}',
-          icon: Icons.phone_android_rounded,
-          gradient: AppColors.cardGradient4,
-          subtitle: 'UPI / Online',
-        ),
-      ],
-    ));
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisCount: crossAxisCount,
+          mainAxisSpacing: 12.h,
+          crossAxisSpacing: 12.w,
+          childAspectRatio: crossAxisCount == 4 ? 1.5 : 1.3,
+          children: [
+            StatCard(
+              label: 'Total Sales',
+              value: '₹${fmt.format(ctrl.todayTotal)}',
+              icon: Icons.currency_rupee_rounded,
+              gradient: AppColors.cardGradient1,
+              subtitle: 'Today',
+            ),
+            StatCard(
+              label: 'Orders',
+              value: '${ctrl.todayOrders}',
+              icon: Icons.receipt_rounded,
+              gradient: AppColors.cardGradient2,
+              subtitle: 'Total orders today',
+            ),
+            StatCard(
+              label: 'Cash',
+              value: '₹${fmt.format(ctrl.cashSales)}',
+              icon: Icons.payments_rounded,
+              gradient: AppColors.cardGradient3,
+              subtitle: 'Cash collection',
+            ),
+            StatCard(
+              label: 'Online',
+              value: '₹${fmt.format(ctrl.onlineSales)}',
+              icon: Icons.phone_android_rounded,
+              gradient: AppColors.cardGradient4,
+              subtitle: 'UPI / Online',
+            ),
+          ],
+        ));
   }
 }
 
@@ -321,7 +383,9 @@ class _WeeklyChart extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10)],
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10)
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -330,34 +394,43 @@ class _WeeklyChart extends StatelessWidget {
           SizedBox(height: 16.h),
           SizedBox(
             height: 140.h,
-            child: FutureBuilder<Map<String, double>>(
-              future: ctrl.getWeeklyData(),
-              builder: (ctx, snap) {
-                if (!snap.hasData) return const Center(child: CircularProgressIndicator());
-                final data = snap.data!;
+            child: Builder(
+              builder: (ctx) {
+                final data = ctrl.getWeeklyData();
                 final entries = data.entries.toList();
-                final maxY = data.values.isEmpty ? 1.0 : data.values.reduce((a, b) => a > b ? a : b);
+                final maxY = data.values.isEmpty
+                    ? 1.0
+                    : data.values.reduce((a, b) => a > b ? a : b);
                 return BarChart(BarChartData(
                   alignment: BarChartAlignment.spaceAround,
                   maxY: maxY * 1.2,
-                  barGroups: List.generate(entries.length, (i) => BarChartGroupData(
-                    x: i,
-                    barRods: [BarChartRodData(
-                      toY: entries[i].value,
-                      gradient: AppColors.primaryGradient,
-                      width: 22.w,
-                      borderRadius: BorderRadius.circular(6.r),
-                    )],
-                  )),
+                  barGroups: List.generate(
+                      entries.length,
+                      (i) => BarChartGroupData(
+                            x: i,
+                            barRods: [
+                              BarChartRodData(
+                                toY: entries[i].value,
+                                gradient: AppColors.primaryGradient,
+                                width: 22.w,
+                                borderRadius: BorderRadius.circular(6.r),
+                              )
+                            ],
+                          )),
                   titlesData: FlTitlesData(
-                    bottomTitles: AxisTitles(sideTitles: SideTitles(
+                    bottomTitles: AxisTitles(
+                        sideTitles: SideTitles(
                       showTitles: true,
                       getTitlesWidget: (v, _) => Text(entries[v.toInt()].key,
-                          style: GoogleFonts.poppins(fontSize: 11.sp, color: AppColors.textSecondary)),
+                          style: GoogleFonts.poppins(
+                              fontSize: 11.sp, color: AppColors.textSecondary)),
                     )),
-                    leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                    leftTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
+                    topTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
+                    rightTitles: const AxisTitles(
+                        sideTitles: SideTitles(showTitles: false)),
                   ),
                   gridData: const FlGridData(show: false),
                   borderData: FlBorderData(show: false),
@@ -387,14 +460,17 @@ class _SaleCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14.r),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 8)],
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 8)
+        ],
       ),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.all(10.w),
             decoration: BoxDecoration(
-              color: (isOnline ? AppColors.onlineColor : AppColors.cashColor).withOpacity(0.1),
+              color: (isOnline ? AppColors.onlineColor : AppColors.cashColor)
+                  .withOpacity(0.1),
               borderRadius: BorderRadius.circular(10.r),
             ),
             child: Icon(
@@ -409,16 +485,21 @@ class _SaleCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('₹${fmt.format(sale.totalAmount)}',
-                    style: GoogleFonts.poppins(fontSize: 16.sp, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+                    style: GoogleFonts.poppins(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary)),
                 Text(DateFormat('hh:mm a').format(sale.createdAt),
-                    style: GoogleFonts.poppins(fontSize: 11.sp, color: AppColors.textSecondary)),
+                    style: GoogleFonts.poppins(
+                        fontSize: 11.sp, color: AppColors.textSecondary)),
               ],
             ),
           ),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             decoration: BoxDecoration(
-              color: (isOnline ? AppColors.onlineColor : AppColors.cashColor).withOpacity(0.1),
+              color: (isOnline ? AppColors.onlineColor : AppColors.cashColor)
+                  .withOpacity(0.1),
               borderRadius: BorderRadius.circular(20.r),
             ),
             child: Text(
@@ -437,10 +518,17 @@ class _SaleCard extends StatelessWidget {
               content: const Text('This cannot be undone.'),
               actions: [
                 TextButton(onPressed: Get.back, child: const Text('Cancel')),
-                TextButton(onPressed: () { Get.back(); onDelete(); }, child: const Text('Delete', style: TextStyle(color: Colors.red))),
+                TextButton(
+                    onPressed: () {
+                      Get.back();
+                      onDelete();
+                    },
+                    child: const Text('Delete',
+                        style: TextStyle(color: Colors.red))),
               ],
             )),
-            icon: Icon(Icons.delete_outline_rounded, color: AppColors.error, size: 18.sp),
+            icon: Icon(Icons.delete_outline_rounded,
+                color: AppColors.error, size: 18.sp),
           ),
         ],
       ),

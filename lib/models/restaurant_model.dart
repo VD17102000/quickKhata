@@ -1,16 +1,19 @@
-import 'package:isar/isar.dart';
+import 'package:hive/hive.dart';
 
 part 'restaurant_model.g.dart';
 
-@collection
-class Restaurant {
-  Id id = Isar.autoIncrement;
-
-  @Index(unique: true)
+@HiveType(typeId: 0)
+class Restaurant extends HiveObject {
+  @HiveField(0)
   late String name;
 
+  @HiveField(1)
   String? ownerName;
+
+  @HiveField(2)
   String? phone;
+
+  @HiveField(3)
   DateTime createdAt = DateTime.now();
 
   Restaurant({

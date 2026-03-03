@@ -27,10 +27,10 @@ class MenuItemController extends GetxController {
     super.onClose();
   }
 
-  Future<void> loadMenuItems() async {
+  void loadMenuItems() {
     isLoading.value = true;
     try {
-      menuItems.value = await DatabaseService.instance.getMenuItems();
+      menuItems.value = DatabaseService.instance.getMenuItems();
       activeItems.value = menuItems.where((i) => i.isActive).toList();
     } finally {
       isLoading.value = false;
@@ -49,40 +49,36 @@ class MenuItemController extends GetxController {
     categoryController.text = item.category ?? '';
   }
 
-  Future<void> saveMenuItem({int? existingId}) async {
+  Future<void> saveMenuItem({String? existingId}) async {
     if (!formKey.currentState!.validate()) return;
-
     final item = existingId != null
         ? menuItems.firstWhere((i) => i.id == existingId)
         : MenuItem(
+            id: '',
             name: nameController.text.trim(),
-            price: double.parse(priceController.text),
-          );
-
-    if (existingId != null) {
-      item.name = nameController.text.trim();
-      item.price = double.parse(priceController.text);
-      item.category = categoryController.text.trim().isEmpty ? null : categoryController.text.trim();
-    } else {
-      item.category = categoryController.text.trim().isEmpty ? null : categoryController.text.trim();
-    }
-
+            price: double.parse(priceController.text));
+    item.name = nameController.text.trim();
+    item.price = double.parse(priceController.text);
+    item.category = categoryController.text.trim().isEmpty
+        ? null
+        : categoryController.text.trim();
     await DatabaseService.instance.saveMenuItem(item);
-    await loadMenuItems();
+    loadMenuItems();
     clearForm();
     Get.back();
-    Get.snackbar('Success', existingId != null ? 'Item updated!' : 'Item added!');
+    Get.snackbar(
+        'Success', existingId != null ? 'Item updated!' : 'Item added!');
   }
 
   Future<void> toggleActive(MenuItem item) async {
     item.isActive = !item.isActive;
     await DatabaseService.instance.saveMenuItem(item);
-    await loadMenuItems();
+    loadMenuItems();
   }
 
-  Future<void> deleteMenuItem(int id) async {
+  Future<void> deleteMenuItem(String id) async {
     await DatabaseService.instance.deleteMenuItem(id);
-    await loadMenuItems();
+    loadMenuItems();
     Get.snackbar('Deleted', 'Menu item removed');
   }
 }

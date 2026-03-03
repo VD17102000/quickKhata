@@ -1,45 +1,58 @@
-import 'package:isar/isar.dart';
+import 'package:hive/hive.dart';
 
 part 'sale_model.g.dart';
 
-@collection
-class Sale {
-  Id id = Isar.autoIncrement;
-
-  late double totalAmount;
-  late String paymentMethod;
-  String? customerPhone;
-  DateTime createdAt = DateTime.now();
-
-  final saleItems = IsarLinks<SaleItem>();
-
-  Sale({
-    required this.totalAmount,
-    required this.paymentMethod,
-    this.customerPhone,
-  });
-}
-
-@collection
+@HiveType(typeId: 2)
 class SaleItem {
-  Id id = Isar.autoIncrement;
+  @HiveField(0)
+  late String menuItemId;
 
-  late int saleId;
-  late int menuItemId;
+  @HiveField(1)
   late String itemName;
+
+  @HiveField(2)
   late double price;
+
+  @HiveField(3)
   late int qty;
+
+  @HiveField(4)
   late double total;
 
-  @Backlink(to: 'saleItems')
-  final sale = IsarLink<Sale>();
-
   SaleItem({
-    required this.saleId,
     required this.menuItemId,
     required this.itemName,
     required this.price,
     required this.qty,
     required this.total,
   });
+}
+
+@HiveType(typeId: 3)
+class Sale extends HiveObject {
+  @HiveField(0)
+  late String id;
+
+  @HiveField(1)
+  late double totalAmount;
+
+  @HiveField(2)
+  late String paymentMethod;
+
+  @HiveField(3)
+  String? customerPhone;
+
+  @HiveField(4)
+  DateTime createdAt = DateTime.now();
+
+  @HiveField(5)
+  List<SaleItem> items = [];
+
+  Sale({
+    required this.id,
+    required this.totalAmount,
+    required this.paymentMethod,
+    this.customerPhone,
+    List<SaleItem>? items,
+  }) : items = items ?? [];
 }

@@ -1,12 +1,11 @@
-import 'package:isar/isar.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:uuid/uuid.dart';
 import '../models/restaurant_model.dart';
 import '../models/menu_item_model.dart';
 import '../models/sale_model.dart';
 
 class DatabaseService {
   static DatabaseService? _instance;
-  static Isar? _isar;
 
   DatabaseService._();
 
@@ -15,85 +14,88 @@ class DatabaseService {
     return _instance!;
   }
 
-  Isar get isar => _isar!;
+  static const _restaurantBox = 'restaurants';
+  static const _menuBox = 'menu_items';
+  static const _salesBox = 'sales';
+
+  final _uuid = const Uuid();
 
   Future<void> init() async {
-    if (_isar != null) return;
-    final dir = await getApplicationDocumentsDirectory();
-    _isar = await Isar.open(
-      [RestaurantSchema, MenuItemSchema, SaleSchema, SaleItemSchema],
-      directory: dir.path,
-    );
+    await Hive.initFlutter();
+    Hive.registerAdapter(RestaurantAdapter());
+    Hive.registerAdapter(MenuItemAdapter());
+    Hive.registerAdapter(SaleItemAdapter());
+    Hive.registerAdapter(SaleAdapter());
+    await Hive.openBox<Restaurant>(_restaurantBox);
+    await Hive.openBox<MenuItem>(_menuBox);
+    await Hive.openBox<Sale>(_salesBox);
   }
 
-  // Restaurant
-  Future<Restaurant?> getRestaurant() async {
-    return await isar.restaurants.where().findFirst();
+  // ── Restaurant ──────────────────────────────────────────────────────────────
+
+  Box<Restaurant> get _rBox => Hive.box<Restaurant>(_restaurantBox);
+
+  Restaurant? getRestaurant() {
+    return _rBox.values.isNotEmpty ? _rBox.values.first : null;
   }
 
   Future<void> saveRestaurant(Restaurant restaurant) async {
-    await isar.writeTxn(() async {
-      await isar.restaurants.put(restaurant);
-    });
+    if (_rBox.isEmpty) {
+      await _rBox.add(restaurant);
+    } else {
+      final key = _rBox.keys.first;
+      await _rBox.put(key, restaurant);
+    }
   }
 
-  // Menu Items
-  Future<List<MenuItem>> getMenuItems({bool activeOnly = false}) async {
-    if (activeOnly) {
-      return await isar.menuItems.filter().isActiveEqualTo(true).findAll();
-    }
-    return await isar.menuItems.where().findAll();
+  // ── Menu Items ───────────────────────────────────────────────────────────────
+
+  Box<MenuItem> get _mBox => Hive.box<MenuItem>(_menuBox);
+
+  List<MenuItem> getMenuItems({bool activeOnly = false}) {
+    final all = _mBox.values.toList();
+    if (activeOnly) return all.where((i) => i.isActive).toList();
+    return all;
   }
 
   Future<void> saveMenuItem(MenuItem item) async {
-    await isar.writeTxn(() async {
-      await isar.menuItems.put(item);
-    });
+    if (_mBox.containsKey(item.id)) {
+      await _mBox.put(item.id, item);
+    } else {
+      item.id = _uuid.v4();
+      await _mBox.put(item.id, item);
+    }
   }
 
-  Future<void> deleteMenuItem(int id) async {
-    await isar.writeTxn(() async {
-      await isar.menuItems.delete(id);
-    });
+  Future<void> deleteMenuItem(String id) async {
+    await _mBox.delete(id);
   }
 
-  // Sales
-  Future<void> saveSale(Sale sale, List<SaleItem> items) async {
-    await isar.writeTxn(() async {
-      final saleId = await isar.sales.put(sale);
-      sale.id = saleId;
-      for (var item in items) {
-        item.saleId = saleId;
-        await isar.saleItems.put(item);
-        sale.saleItems.add(item);
-      }
-      await sale.saleItems.save();
-    });
+  // ── Sales ────────────────────────────────────────────────────────────────────
+
+  Box<Sale> get _sBox => Hive.box<Sale>(_salesBox);
+
+  Future<void> saveSale(Sale sale) async {
+    sale.id = _uuid.v4();
+    await _sBox.put(sale.id, sale);
   }
 
-  Future<List<Sale>> getSalesByDateRange(DateTime from, DateTime to) async {
-    return await isar.sales
-        .filter()
-        .createdAtBetween(from, to)
-        .sortByCreatedAtDesc()
-        .findAll();
+  List<Sale> getSalesByDateRange(DateTime from, DateTime to) {
+    return _sBox.values.where((s) {
+      return s.createdAt.isAfter(from.subtract(const Duration(seconds: 1))) &&
+          s.createdAt.isBefore(to.add(const Duration(seconds: 1)));
+    }).toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
 
-  Future<List<Sale>> getTodaySales() async {
+  List<Sale> getTodaySales() {
     final now = DateTime.now();
-    final startOfDay = DateTime(now.year, now.month, now.day);
-    final endOfDay = DateTime(now.year, now.month, now.day, 23, 59, 59);
-    return await getSalesByDateRange(startOfDay, endOfDay);
+    final start = DateTime(now.year, now.month, now.day);
+    final end = DateTime(now.year, now.month, now.day, 23, 59, 59);
+    return getSalesByDateRange(start, end);
   }
 
-  Future<List<SaleItem>> getSaleItems(int saleId) async {
-    return await isar.saleItems.filter().saleIdEqualTo(saleId).findAll();
-  }
-
-  Future<void> deleteSale(int id) async {
-    await isar.writeTxn(() async {
-      await isar.saleItems.filter().saleIdEqualTo(id).deleteAll();
-      await isar.sales.delete(id);
-    });
+  Future<void> deleteSale(String id) async {
+    await _sBox.delete(id);
   }
 }

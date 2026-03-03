@@ -28,7 +28,7 @@ class GradientCard extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        padding: padding ?? EdgeInsets.all(16.w),
+        padding: padding ?? EdgeInsets.all(12.w),
         decoration: BoxDecoration(
           gradient: gradient,
           borderRadius: BorderRadius.circular(16.r),
@@ -66,50 +66,59 @@ class StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GradientCard(
       gradient: gradient,
+      padding: EdgeInsets.all(12.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.max,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Icon
+          Container(
+            padding: EdgeInsets.all(6.w),
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.2),
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Icon(icon, color: Colors.white, size: 16.sp),
+          ),
+          // Text section
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                padding: EdgeInsets.all(8.w),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(10.r),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  value,
+                  style: GoogleFonts.poppins(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
                 ),
-                child: Icon(icon, color: Colors.white, size: 20.sp),
               ),
+              SizedBox(height: 1.h),
+              Text(
+                label,
+                style: GoogleFonts.poppins(
+                  fontSize: 11.sp,
+                  color: Colors.white.withOpacity(0.85),
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              if (subtitle != null)
+                Text(
+                  subtitle!,
+                  style: GoogleFonts.poppins(
+                    fontSize: 10.sp,
+                    color: Colors.white.withOpacity(0.7),
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
             ],
           ),
-          SizedBox(height: 12.h),
-          Text(
-            value,
-            style: GoogleFonts.poppins(
-              fontSize: 22.sp,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
-          ),
-          SizedBox(height: 2.h),
-          Text(
-            label,
-            style: GoogleFonts.poppins(
-              fontSize: 12.sp,
-              color: Colors.white.withOpacity(0.85),
-            ),
-          ),
-          if (subtitle != null) ...[
-            SizedBox(height: 4.h),
-            Text(
-              subtitle!,
-              style: GoogleFonts.poppins(
-                fontSize: 11.sp,
-                color: Colors.white.withOpacity(0.7),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -157,7 +166,7 @@ class AppButton extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 14.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.max,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (isLoading)
                     SizedBox(

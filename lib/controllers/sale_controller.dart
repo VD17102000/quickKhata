@@ -8,9 +8,7 @@ import '../controllers/dashboard_controller.dart';
 class CartItem {
   final MenuItem menuItem;
   int qty;
-
   CartItem({required this.menuItem, this.qty = 1});
-
   double get total => menuItem.price * qty;
 }
 
@@ -64,33 +62,37 @@ class SaleController extends GetxController {
     }
     isLoading.value = true;
     try {
+      final saleItems = cart
+          .map((c) => SaleItem(
+                menuItemId: c.menuItem.id,
+                itemName: c.menuItem.name,
+                price: c.menuItem.price,
+                qty: c.qty,
+                total: c.total,
+              ))
+          .toList();
+
       final sale = Sale(
+        id: '',
         totalAmount: cartTotal,
         paymentMethod: selectedPayment.value,
-        customerPhone: customerPhone.text.trim().isEmpty ? null : customerPhone.text.trim(),
+        customerPhone: customerPhone.text.trim().isEmpty
+            ? null
+            : customerPhone.text.trim(),
+        items: saleItems,
       );
 
-      final saleItems = cart.map((c) => SaleItem(
-        saleId: 0,
-        menuItemId: c.menuItem.id,
-        itemName: c.menuItem.name,
-        price: c.menuItem.price,
-        qty: c.qty,
-        total: c.total,
-      )).toList();
+      await DatabaseService.instance.saveSale(sale);
 
-      await DatabaseService.instance.saveSale(sale, saleItems);
-
-      // Refresh dashboard
       if (Get.isRegistered<DashboardController>()) {
         Get.find<DashboardController>().loadTodaySales();
       }
-
       clearCart();
       Get.back();
-      Get.snackbar('✅ Sale Saved', '₹${cartTotal.toStringAsFixed(2)} recorded successfully!');
+      Get.snackbar(
+          'Sale Saved', 'Rs.${cartTotal.toStringAsFixed(2)} recorded!');
     } catch (e) {
-      Get.snackbar('Error', 'Failed to save sale: $e',
+      Get.snackbar('Error', 'Failed: $e',
           backgroundColor: Colors.red, colorText: Colors.white);
     } finally {
       isLoading.value = false;
